@@ -745,138 +745,138 @@ export default function Header() {
             </form>
           </div>
         )}
-      </header>
 
-      {/* ================= MOBILE MEGA MENU ACCORDION DRAWER ================= */}
-      {mobileMenuOpen && (
-        <div className="fixed top-20 inset-x-0 bottom-0 z-40 bg-white pt-4 pb-16 px-6 overflow-y-auto xl:hidden animate-fadeIn shadow-2xl">
-          {/* Quick Action in Mobile Drawer */}
-          <div className="pb-4 mb-2 border-b border-gray-100 sm:hidden">
-            <Link
-              href="/products/custom-mailer-boxes"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 bg-[#0F172A] text-white text-xs font-black uppercase tracking-wider py-3 rounded-xl shadow-sm"
-            >
-              <Sparkles className="w-4 h-4 text-[#C59B27]" />
-              <span>START DESIGNING BOXES</span>
-            </Link>
-          </div>
-          <div className="flex flex-col space-y-2">
-            {navItemKeys.map((key) => {
-              const menu = megaMenus[key];
-              const isExpanded = expandedMobileMenu === key;
-              return (
-                <div key={key} className="border-b border-gray-100 py-2">
-                  <button
-                    onClick={() => setExpandedMobileMenu(isExpanded ? null : key)}
-                    className="w-full flex items-center justify-between text-base font-bold uppercase text-gray-900 py-2 text-left"
-                  >
-                    <span>{menu.title}</span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${
-                        isExpanded ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-
-                  {isExpanded && (
-                    <div className="pl-3 pr-1 py-3 space-y-4 bg-gray-50 rounded-xl my-2 text-xs">
-                      {menu.columns.map((col, idx) => (
-                        <div key={idx} className="space-y-1.5">
-                          <h5 className="font-black text-gray-400 uppercase tracking-wider text-[10px]">
-                            {col.title}
-                          </h5>
-                          <ul className="space-y-1">
-                            {col.links.map((link, lIdx) => (
-                              <li key={lIdx}>
-                                <Link
-                                  href={link.href}
-                                  onClick={() => setMobileMenuOpen(false)}
-                                  className="text-gray-700 hover:text-black font-semibold py-1 block flex items-center justify-between"
-                                >
-                                  <span>{link.name}</span>
-                                  {link.badge && (
-                                    <span className="text-[9px] bg-gray-200 text-black font-bold px-1 rounded">
-                                      {link.badge}
-                                    </span>
-                                  )}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-
-            {/* Quick Navigation Items */}
-            <div className="border-b border-gray-100 py-1 space-y-1">
-              <Link
-                href="/quote"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-between text-sm font-bold uppercase text-[#0F172A] py-2 text-left"
-              >
-                <span>GET A QUOTE</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/contact-us"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-between text-sm font-bold uppercase text-gray-900 py-2 text-left"
-              >
-                <span>CONTACT US</span>
-                <ArrowRight className="w-4 h-4 text-gray-400" />
-              </Link>
-              <Link
-                href="/blog"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-between text-sm font-bold uppercase text-gray-900 py-2 text-left"
-              >
-                <span>BLOG & GUIDES</span>
-                <ArrowRight className="w-4 h-4 text-gray-400" />
-              </Link>
-              <Link
-                href="/free-sample"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-between text-sm font-bold uppercase text-gray-900 py-2 text-left"
-              >
-                <span>SAMPLE KITS</span>
-                <ArrowRight className="w-4 h-4 text-gray-400" />
-              </Link>
-              <Link
-                href="/about"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-between text-sm font-bold uppercase text-gray-900 py-2 text-left"
-              >
-                <span>ABOUT SGC</span>
-                <ArrowRight className="w-4 h-4 text-gray-400" />
-              </Link>
-            </div>
-
-            {/* Bottom Actions */}
-            <div className="pt-6 border-t border-gray-200 space-y-3">
-              <a
-                href="tel:571-518-4134"
-                className="flex items-center gap-2 text-sm font-semibold text-gray-700"
-              >
-                <Phone className="w-4 h-4 text-[#0F172A]" />
-                +1 (571) 518-4134
-              </a>
+        {/* ================= MOBILE MEGA MENU ACCORDION DRAWER ================= */}
+        {mobileMenuOpen && (
+          <div className="xl:hidden absolute top-full left-0 w-full h-[calc(100dvh-5rem)] bg-white overflow-y-auto border-t border-gray-200 shadow-2xl pt-4 pb-20 px-6 animate-fadeIn">
+            {/* Quick Action in Mobile Drawer */}
+            <div className="pb-4 mb-2 border-b border-gray-100 sm:hidden">
               <Link
                 href="/products/custom-mailer-boxes"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full bg-[#0F172A] text-white text-xs font-black uppercase tracking-wider py-3.5 rounded-full flex items-center justify-center gap-2 shadow-md block text-center"
+                className="w-full flex items-center justify-center gap-2 bg-[#0F172A] text-white text-xs font-black uppercase tracking-wider py-3 rounded-xl shadow-sm"
               >
-                <Sparkles className="w-4 h-4" />
-                START 3D DESIGN
+                <Sparkles className="w-4 h-4 text-[#C59B27]" />
+                <span>START DESIGNING BOXES</span>
               </Link>
             </div>
+            <div className="flex flex-col space-y-2">
+              {navItemKeys.map((key) => {
+                const menu = megaMenus[key];
+                const isExpanded = expandedMobileMenu === key;
+                return (
+                  <div key={key} className="border-b border-gray-100 py-2">
+                    <button
+                      onClick={() => setExpandedMobileMenu(isExpanded ? null : key)}
+                      className="w-full flex items-center justify-between text-base font-bold uppercase text-gray-900 py-2 text-left"
+                    >
+                      <span>{menu.title}</span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${
+                          isExpanded ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+
+                    {isExpanded && (
+                      <div className="pl-3 pr-1 py-3 space-y-4 bg-gray-50 rounded-xl my-2 text-xs">
+                        {menu.columns.map((col, idx) => (
+                          <div key={idx} className="space-y-1.5">
+                            <h5 className="font-black text-gray-400 uppercase tracking-wider text-[10px]">
+                              {col.title}
+                            </h5>
+                            <ul className="space-y-1">
+                              {col.links.map((link, lIdx) => (
+                                <li key={lIdx}>
+                                  <Link
+                                    href={link.href}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="text-gray-700 hover:text-black font-semibold py-1 block flex items-center justify-between"
+                                  >
+                                    <span>{link.name}</span>
+                                    {link.badge && (
+                                      <span className="text-[9px] bg-gray-200 text-black font-bold px-1 rounded">
+                                        {link.badge}
+                                      </span>
+                                    )}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+
+              {/* Quick Navigation Items */}
+              <div className="border-b border-gray-100 py-1 space-y-1">
+                <Link
+                  href="/quote"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full flex items-center justify-between text-sm font-bold uppercase text-[#0F172A] py-2 text-left"
+                >
+                  <span>GET A QUOTE</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/contact-us"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full flex items-center justify-between text-sm font-bold uppercase text-gray-900 py-2 text-left"
+                >
+                  <span>CONTACT US</span>
+                  <ArrowRight className="w-4 h-4 text-gray-400" />
+                </Link>
+                <Link
+                  href="/blog"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full flex items-center justify-between text-sm font-bold uppercase text-gray-900 py-2 text-left"
+                >
+                  <span>BLOG & GUIDES</span>
+                  <ArrowRight className="w-4 h-4 text-gray-400" />
+                </Link>
+                <Link
+                  href="/free-sample"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full flex items-center justify-between text-sm font-bold uppercase text-gray-900 py-2 text-left"
+                >
+                  <span>SAMPLE KITS</span>
+                  <ArrowRight className="w-4 h-4 text-gray-400" />
+                </Link>
+                <Link
+                  href="/about"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full flex items-center justify-between text-sm font-bold uppercase text-gray-900 py-2 text-left"
+                >
+                  <span>ABOUT SGC</span>
+                  <ArrowRight className="w-4 h-4 text-gray-400" />
+                </Link>
+              </div>
+
+              {/* Bottom Actions */}
+              <div className="pt-6 border-t border-gray-200 space-y-3">
+                <a
+                  href="tel:571-518-4134"
+                  className="flex items-center gap-2 text-sm font-semibold text-gray-700"
+                >
+                  <Phone className="w-4 h-4 text-[#0F172A]" />
+                  +1 (571) 518-4134
+                </a>
+                <Link
+                  href="/products/custom-mailer-boxes"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full bg-[#0F172A] text-white text-xs font-black uppercase tracking-wider py-3.5 rounded-full flex items-center justify-center gap-2 shadow-md block text-center"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  START 3D DESIGN
+                </Link>
+              </div>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </header>
     </>
   );
 }
