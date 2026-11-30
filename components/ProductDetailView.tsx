@@ -368,29 +368,26 @@ export default function ProductDetailView({
                 <div className="flex items-end justify-between">
                   <div>
                     <span className="text-xs text-gray-500 font-bold uppercase block">
-                      Total ({selectedQty} units)
+                      Estimated Quote Total ({selectedQty} units)
                     </span>
                     <span className="text-xs text-gray-500 font-semibold">
-                      ${unitPrice.toFixed(2)} per unit
+                      ~${unitPrice.toFixed(2)} per unit (Volume discounts apply)
                     </span>
                   </div>
-                  <div className="text-3xl font-black text-black">
-                    ${totalPrice.toFixed(2)}
+                  <div className="text-right">
+                    <span className="text-[10px] text-gray-400 uppercase font-bold block">Estimated</span>
+                    <div className="text-3xl font-black text-black">
+                      ~${totalPrice.toFixed(2)}
+                    </div>
                   </div>
                 </div>
 
-                {/* Free Shipping Progress Hint */}
+                {/* Free Proof & Quote Guarantee */}
                 <div className="text-xs font-bold text-gray-700 flex items-center gap-1.5 pt-1">
-                  <Truck className="w-4 h-4 text-[#0F172A]" />
-                  {totalPrice >= 150 ? (
-                    <span className="text-emerald-700">
-                      🎉 You qualify for Free Carbon-Neutral Shipping!
-                    </span>
-                  ) : (
-                    <span>
-                      Add ${(150 - totalPrice).toFixed(2)} more to unlock Free Shipping
-                    </span>
-                  )}
+                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                  <span className="text-emerald-800">
+                    100% Free Pre-Press 3D Proof & Structural Quote (Zero Commitment)
+                  </span>
                 </div>
 
                 {/* Primary CTA Buttons */}
@@ -400,7 +397,7 @@ export default function ProductDetailView({
                     className="w-full bg-[#0F172A] hover:bg-black text-white font-black uppercase text-xs py-4 px-6 rounded-full tracking-[1.5px] transition-all shadow-md flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98]"
                   >
                     <Box className="w-4 h-4" />
-                    {addedSuccess ? 'ADDED TO CART! ✓' : `ADD TO CART ($${totalPrice.toFixed(2)})`}
+                    {addedSuccess ? 'ADDED TO QUOTE BASKET! ✓' : 'ADD TO QUOTE REQUEST'}
                   </button>
 
                   <button

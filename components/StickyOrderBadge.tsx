@@ -33,11 +33,11 @@ export default function StickyOrderBadge() {
           </p>
 
           <Link
-            href="#samples"
+            href="/free-sample"
             onClick={() => setExpanded(false)}
             className="inline-block text-center bg-white text-[#0F172A] text-xs uppercase tracking-wider font-extrabold py-2.5 px-4 rounded-full hover:bg-gray-100 transition-colors shadow-sm"
           >
-            ORDER SAMPLES
+            REQUEST SAMPLES
           </Link>
         </div>
       ) : (

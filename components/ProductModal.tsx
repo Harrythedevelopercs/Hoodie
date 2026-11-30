@@ -217,19 +217,19 @@ export default function ProductModal() {
             </div>
           </div>
 
-          {/* Pricing Summary & Add To Cart CTA */}
+          {/* Pricing Summary & Add To Quote CTA */}
           <div className="mt-8 pt-6 border-t border-gray-200 space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-xs text-gray-500 font-bold uppercase block">
-                  Total for {selectedQty} units
+                  Estimated Total for {selectedQty} units
                 </span>
                 <span className="text-xs text-gray-400 font-medium">
-                  (${unitPrice.toFixed(2)}/unit)
+                  (~${unitPrice.toFixed(2)}/unit • Volume rates apply)
                 </span>
               </div>
               <div className="text-2xl font-black text-black">
-                ${totalPrice.toFixed(2)}
+                ~${totalPrice.toFixed(2)}
               </div>
             </div>
 
@@ -238,7 +238,7 @@ export default function ProductModal() {
               className="w-full bg-[#0F172A] text-white font-black uppercase text-sm py-4 rounded-full tracking-[2px] hover:bg-black transition-colors shadow-lg flex items-center justify-center gap-2"
             >
               <Check className="w-4 h-4 stroke-[3]" />
-              ADD TO CART (${totalPrice.toFixed(2)})
+              ADD TO QUOTE REQUEST
             </button>
 
             <div className="flex items-center justify-center gap-4 text-[11px] text-gray-500 font-medium">

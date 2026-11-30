@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation';
 import {
   Search,
   ShoppingCart,
+  FileText,
   Menu,
   X,
   Phone,
@@ -544,15 +545,17 @@ export default function Header() {
               <Search className="w-4 h-4 2xl:w-5 2xl:h-5" />
             </button>
 
-            {/* Cart Button */}
+            {/* Quote Request Basket Button */}
             <button
               onClick={openCart}
-              className="relative p-2 text-gray-800 hover:text-black transition-colors rounded-full hover:bg-gray-100 flex items-center"
-              aria-label="Open Cart"
+              className="relative p-2 text-gray-800 hover:text-black transition-colors rounded-full hover:bg-gray-100 flex items-center gap-1.5"
+              aria-label="Quote Request Basket"
+              title="View Quote Request Basket"
             >
-              <ShoppingCart className="w-4 h-4 2xl:w-5 2xl:h-5" />
+              <FileText className="w-4 h-4 2xl:w-5 2xl:h-5 text-[#0F172A]" />
+              <span className="hidden lg:inline text-[11px] font-black uppercase tracking-wider text-[#0F172A]">Quote</span>
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[#0F172A] text-white text-[10px] font-black rounded-full h-4 w-4 flex items-center justify-center">
+                <span className="bg-[#0F172A] text-white text-[10px] font-black rounded-full h-4 min-w-[16px] px-1 flex items-center justify-center">
                   {cartCount}
                 </span>
               )}

@@ -225,7 +225,7 @@ export default function FreeSampleView() {
             className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#0F172A] text-white text-xs font-black uppercase tracking-widest hover:bg-black transition-all flex items-center justify-center gap-2.5 shadow-md flex-shrink-0"
           >
             <Package className="w-4 h-4" />
-            {kitAdded ? 'Added to Cart!' : 'Add Sample Kit to Cart'}
+            {kitAdded ? 'Added to Quote Request! ✓' : 'Add Sample Pack to Quote'}
           </button>
         </div>
       </section>

@@ -26,6 +26,7 @@ interface CartContextType {
   addToCart: (item: Omit<CartItem, 'id' | 'totalPrice'>) => void;
   updateQuantity: (id: string, quantity: number) => void;
   removeItem: (id: string) => void;
+  clearCart: () => void;
   openCustomizer: (product: Product) => void;
   closeCustomizer: () => void;
   cartCount: number;
@@ -105,6 +106,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setItems((prev) => prev.filter((item) => item.id !== id));
   };
 
+  const clearCart = () => {
+    setItems([]);
+    try {
+      localStorage.removeItem('arka_cart');
+    } catch {
+      // ignore
+    }
+  };
+
   const cartCount = items.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = Number(
     items.reduce((sum, item) => sum + item.totalPrice, 0).toFixed(2)
@@ -122,6 +132,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         addToCart,
         updateQuantity,
         removeItem,
+        clearCart,
         openCustomizer,
         closeCustomizer,
         cartCount,
