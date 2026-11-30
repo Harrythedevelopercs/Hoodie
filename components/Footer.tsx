@@ -26,11 +26,11 @@ export default function Footer() {
 
             <div className="space-y-2 text-xs text-gray-300">
               <a
-                href="tel:619-612-5931"
+                href="tel:571-518-4134"
                 className="flex items-center gap-2.5 hover:text-white transition-colors"
               >
                 <Phone className="w-4 h-4 text-gray-400" />
-                <span>+1 (619) 612-5931</span>
+                <span>+1 (571) 518-4134</span>
               </a>
               <a
                 href="mailto:support@sgcprintingsolutions.com"

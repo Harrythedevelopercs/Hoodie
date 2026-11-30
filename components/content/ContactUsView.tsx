@@ -87,8 +87,8 @@ export default function ContactUsView() {
                 </div>
                 <div>
                   <div className="text-xs font-bold text-gray-400 uppercase tracking-wider">Phone Support</div>
-                  <a href="tel:619-612-5931" className="text-base font-black text-black hover:underline block mt-0.5">
-                    +1 (619) 612-5931
+                  <a href="tel:571-518-4134" className="text-base font-black text-black hover:underline block mt-0.5">
+                    +1 (571) 518-4134
                   </a>
                   <div className="text-[11px] text-gray-500 mt-0.5">Monday – Friday: 8:00 AM – 6:00 PM PST</div>
                 </div>

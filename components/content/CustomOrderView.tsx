@@ -326,11 +326,11 @@ export default function CustomOrderView() {
               </p>
               <div className="pt-2 space-y-2 text-xs font-semibold">
                 <a
-                  href="tel:619-612-5931"
+                  href="tel:571-518-4134"
                   className="flex items-center gap-3 bg-white/10 hover:bg-white/20 p-3 rounded-lg transition-colors text-white"
                 >
                   <Phone className="w-4 h-4 text-amber-400" />
-                  <span>Call (619) 612-5931</span>
+                  <span>Call (571) 518-4134</span>
                 </a>
                 <a
                   href="mailto:support@sgcprintingsolutions.com"

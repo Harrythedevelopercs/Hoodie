@@ -279,10 +279,10 @@ export default function FaqView() {
           </div>
           <div className="flex items-center gap-3 shrink-0">
             <a
-              href="tel:619-612-5931"
+              href="tel:571-518-4134"
               className="bg-[#0F172A] hover:bg-black text-white text-xs font-black uppercase tracking-wider py-3 px-5 rounded-full transition-colors"
             >
-              CALL 619-612-5931
+              CALL 571-518-4134
             </a>
             <Link
               href="/contact-us"

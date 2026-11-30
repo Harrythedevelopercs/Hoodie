@@ -185,11 +185,11 @@ export default function PolicyView({ type }: PolicyViewProps) {
                 support@sgcprintingsolutions.com
               </a>
               <a
-                href="tel:619-612-5931"
+                href="tel:571-518-4134"
                 className="flex items-center gap-2 bg-white px-4 py-2.5 rounded-lg border border-gray-200 text-gray-800 hover:text-black hover:border-gray-300 transition-colors"
               >
                 <Phone className="w-4 h-4 text-[#0F172A]" />
-                +1 (619) 612-5931
+                +1 (571) 518-4134
               </a>
             </div>
           </div>

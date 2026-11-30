@@ -527,12 +527,12 @@ export default function Header() {
             </Link>
 
             <a
-              href="tel:619-612-5931"
+              href="tel:571-518-4134"
               className="hidden 2xl:flex items-center gap-1.5 text-[11px] font-extrabold tracking-wider uppercase text-gray-800 hover:text-black whitespace-nowrap px-1 py-2"
               title="Speak with a packaging engineer"
             >
               <Phone className="w-3.5 h-3.5 text-[#0F172A]" />
-              <span>619-612-5931</span>
+              <span>571-518-4134</span>
             </a>
 
             {/* Search Icon Toggle */}
@@ -793,11 +793,11 @@ export default function Header() {
             {/* Bottom Actions */}
             <div className="pt-6 border-t border-gray-200 space-y-3">
               <a
-                href="tel:619-612-5931"
+                href="tel:571-518-4134"
                 className="flex items-center gap-2 text-sm font-semibold text-gray-700"
               >
                 <Phone className="w-4 h-4 text-[#0F172A]" />
-                +1 (619) 612-5931
+                +1 (571) 518-4134
               </a>
               <Link
                 href="/products/custom-mailer-boxes"
