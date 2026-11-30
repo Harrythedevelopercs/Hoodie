@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Euclid Flex";
+  font-weight: 400;
+  font-style: normal;
+  src: url('/fonts/EuclidFlex-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Euclid Flex";
+  font-weight: 500;
+  font-style: normal;
+  src: url('/fonts/EuclidFlex-Medium.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Euclid Flex";
+  font-weight: 600;
+  font-style: normal;
+  src: url('/fonts/EuclidFlex-Semibold.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Euclid Flex";
+  font-weight: 700;
+  font-style: normal;
+  src: url('/fonts/EuclidFlex-Bold.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Futura PT";
+  font-weight: 400;
+  font-style: normal;
+  src: url('/fonts/FuturaPT-Book.otf') format('opentype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Futura PT";
+  font-weight: 500;
+  font-style: normal;
+  src: url('/fonts/FuturaPT-Medium.otf') format('opentype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Futura";
+  font-weight: 500;
+  font-style: normal;
+  src: url('/fonts/Futura-Medium.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Futura";
+  font-weight: 700;
+  font-style: normal;
+  src: url('/fonts/Futura-Bold.otf') format('opentype');
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --font-lato: 'Lato', sans-serif;
+  --font-euclid: 'Euclid Flex', sans-serif;
+  --font-futura: 'Futura', sans-serif;
+  --font-futura-pt: 'Futura PT', sans-serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --sgc-primary: #0F172A;
+  --sgc-secondary: #334155;
+  --sgc-accent: #2563EB;
+  --sgc-light-bg: #F8FAFC;
+  --sgc-card-bg: #F1F5F9;
+  --sgc-border: #E2E8F0;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --arka-white: #ffffff;
+  --arka-white-milk: #F8FAFC;
+  --arka-black: #000000;
+  --arka-black-text: #1E293B;
+  --arka-blue-text: #0F172A;
+  --arka-blue-background: #1E293B;
+  --arka-grey-title: #94A3B8;
+  --arka-grey-text: #64748B;
+  --arka-grey-bg: #F1F5F9;
+  --arka-grey-fill: #F8FAFC;
+  --arka-grey-fill2: #E2E8F0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-futura-pt), var(--font-euclid), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--arka-black-text);
+  background-color: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-futura {
+  font-family: var(--font-futura), var(--font-futura-pt), sans-serif;
+}
+
+.font-futura-pt {
+  font-family: var(--font-futura-pt), sans-serif;
+}
+
+.font-euclid {
+  font-family: var(--font-euclid), sans-serif;
+}
+
+/* Elegant Brand Highlight Pill (Dark slate background with white text) */
+.highlight-badge,
+.highlight-pink {
+  color: #ffffff;
+  background-color: #0F172A;
+  padding: 0 0.35em;
+  border-radius: 6px;
+  display: inline-block;
+  font-weight: 700;
+}
+
+.highlight-word {
+  display: inline-block;
+  background: #0F172A;
+  color: #ffffff;
+  padding: 0 0.35em;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
