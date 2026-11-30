@@ -464,7 +464,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center space-x-1.5 2xl:space-x-3.5 shrink-0 h-full">
+          <nav className="hidden xl:flex items-center space-x-1 2xl:space-x-3 shrink-0 h-full">
             {navItemKeys.map((key) => {
               const menu = megaMenus[key];
               const isActive = activeMenuId === key;
@@ -479,18 +479,18 @@ export default function Header() {
                   <Link
                     href={routeHref}
                     onClick={() => setActiveMenuId(null)}
-                    className={`text-[10px] 2xl:text-[12px] font-extrabold tracking-wider uppercase whitespace-nowrap transition-colors relative py-8 flex items-center gap-1 ${
+                    className={`text-[9.5px] 2xl:text-[11.5px] font-extrabold tracking-wider uppercase whitespace-nowrap transition-colors relative py-8 px-0.5 2xl:px-1 flex items-center gap-0.5 ${
                       isActive ? 'text-black' : 'text-gray-900 hover:text-black'
                     }`}
                   >
                     <span>{menu.title}</span>
                     <ChevronDown
-                      className={`w-3 h-3 transition-transform duration-200 ${
+                      className={`w-2.5 h-2.5 2xl:w-3 2xl:h-3 transition-transform duration-200 ${
                         isActive ? 'rotate-180 text-black' : 'text-gray-400'
                       }`}
                     />
                     {key === 'mailer-boxes' && (
-                      <span className="ml-0.5 text-[8.5px] bg-[#0F172A] text-white font-extrabold px-1.5 py-0.5 rounded leading-none">
+                      <span className="ml-0.5 text-[8px] 2xl:text-[8.5px] bg-[#0F172A] text-white font-extrabold px-1 py-0.5 rounded leading-none">
                         POPULAR
                       </span>
                     )}
@@ -509,7 +509,7 @@ export default function Header() {
             <div className="h-full flex items-center">
               <Link
                 href="/quote"
-                className="text-[10px] 2xl:text-[12px] font-extrabold tracking-wider uppercase whitespace-nowrap text-[#0F172A] hover:text-black py-8 flex items-center gap-1 border-b-2 border-transparent hover:border-[#0F172A] transition-all"
+                className="text-[9.5px] 2xl:text-[11.5px] font-extrabold tracking-wider uppercase whitespace-nowrap text-[#0F172A] hover:text-black py-8 px-1 2xl:px-1.5 flex items-center gap-0.5 border-b-2 border-transparent hover:border-[#0F172A] transition-all"
               >
                 <span>GET A QUOTE</span>
               </Link>
@@ -519,7 +519,7 @@ export default function Header() {
             <div className="h-full flex items-center">
               <Link
                 href="/contact-us"
-                className="text-[10px] 2xl:text-[12px] font-extrabold tracking-wider uppercase whitespace-nowrap text-gray-900 hover:text-black py-8 flex items-center gap-1 border-b-2 border-transparent hover:border-[#0F172A] transition-all"
+                className="text-[9.5px] 2xl:text-[11.5px] font-extrabold tracking-wider uppercase whitespace-nowrap text-gray-900 hover:text-black py-8 px-1 2xl:px-1.5 flex items-center gap-0.5 border-b-2 border-transparent hover:border-[#0F172A] transition-all"
               >
                 <span>CONTACT US</span>
               </Link>
@@ -529,7 +529,7 @@ export default function Header() {
             <div className="h-full flex items-center">
               <Link
                 href="/blog"
-                className="text-[10px] 2xl:text-[12px] font-extrabold tracking-wider uppercase whitespace-nowrap text-gray-900 hover:text-black py-8 flex items-center gap-1 border-b-2 border-transparent hover:border-[#0F172A] transition-all"
+                className="text-[9.5px] 2xl:text-[11.5px] font-extrabold tracking-wider uppercase whitespace-nowrap text-gray-900 hover:text-black py-8 px-1 2xl:px-1.5 flex items-center gap-0.5 border-b-2 border-transparent hover:border-[#0F172A] transition-all"
               >
                 <span>BLOG</span>
               </Link>
@@ -537,7 +537,7 @@ export default function Header() {
           </nav>
 
           {/* Right Action Icons & START DESIGNING CTA */}
-          <div className="flex items-center space-x-1.5 sm:space-x-2.5 xl:space-x-3 shrink-0">
+          <div className="flex items-center space-x-1 sm:space-x-2 xl:space-x-2.5 shrink-0">
             {/* Header START DESIGNING CTA button */}
             <Link
               href="/products/custom-mailer-boxes"
