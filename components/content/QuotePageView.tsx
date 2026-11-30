@@ -42,18 +42,53 @@ export default function QuotePageView() {
   const [submitting, setSubmitting] = useState(false);
   const [submittedQuoteId, setSubmittedQuoteId] = useState<string | null>(null);
 
-  const handleSubmitQuote = (e: React.FormEvent) => {
+  const handleSubmitQuote = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
 
     const randomNum = Math.floor(10000 + Math.random() * 90000);
     const quoteId = `SGC-Q-${randomNum}`;
 
-    setTimeout(() => {
-      setSubmitting(false);
+    try {
+      const res = await fetch('/api/quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          quoteId,
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          company: formData.company,
+          city: formData.city,
+          state: formData.state,
+          zip: formData.zip,
+          targetDelivery: formData.targetDelivery,
+          finishes: formData.finishes,
+          notes: formData.notes,
+          includeSwatches: formData.includeSwatches,
+          items: items.map((it) => ({
+            id: it.id,
+            productSlug: it.productSlug,
+            title: it.title,
+            size: it.size,
+            quantity: it.quantity,
+            unitPrice: it.unitPrice,
+            material: it.material,
+            printSides: it.printSides
+          }))
+        })
+      });
+
+      const data = await res.json();
+      setSubmittedQuoteId(data.quoteId || quoteId);
+      clearCart();
+    } catch (err) {
+      console.error('Error submitting quote:', err);
       setSubmittedQuoteId(quoteId);
       clearCart();
-    }, 700);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (

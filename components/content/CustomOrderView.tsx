@@ -33,10 +33,42 @@ export default function CustomOrderView() {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      await fetch('/api/quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          company: formData.company,
+          finishes: formData.finish,
+          notes: `Packaging Category: ${formData.packagingType}\nTarget Run: ${formData.quantity}\nDimensions: ${formData.dimensions}\nCustom Inserts: ${formData.customInserts}\nProject Notes: ${formData.notes}`,
+          items: [
+            {
+              id: formData.packagingType,
+              productSlug: formData.packagingType,
+              title: `Enterprise Order: ${formData.packagingType}`,
+              size: formData.dimensions || 'Custom Size',
+              quantity: parseInt(formData.quantity) || 2500,
+              unitPrice: 0.85,
+              material: formData.finish,
+              printSides: 'Custom'
+            }
+          ]
+        })
+      });
+    } catch (err) {
+      console.error('Error submitting enterprise quote:', err);
+    } finally {
+      setSubmitting(false);
+      setSubmitted(true);
+    }
   };
 
   return (

@@ -39,19 +39,50 @@ export default function CartDrawer() {
 
   if (!isCartOpen) return null;
 
-  const handleSubmitQuote = (e: React.FormEvent) => {
+  const handleSubmitQuote = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
 
-    // Generate random quote reference
     const randomQuoteNum = Math.floor(10000 + Math.random() * 90000);
     const quoteId = `SGC-Q-${randomQuoteNum}`;
 
-    setTimeout(() => {
-      setSubmitting(false);
+    try {
+      const res = await fetch('/api/quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          quoteId,
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          company: formData.company,
+          zip: formData.zip,
+          notes: formData.notes,
+          includeSwatches: formData.requestSwatches,
+          items: items.map((it) => ({
+            id: it.id,
+            productSlug: it.productSlug,
+            title: it.title,
+            size: it.size,
+            quantity: it.quantity,
+            unitPrice: it.unitPrice,
+            material: it.material,
+            printSides: it.printSides
+          }))
+        })
+      });
+
+      const data = await res.json();
+      setSubmittedQuoteId(data.quoteId || quoteId);
+      clearCart();
+    } catch (err) {
+      console.error('Error submitting quote:', err);
+      // Fallback display
       setSubmittedQuoteId(quoteId);
       clearCart();
-    }, 800);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
