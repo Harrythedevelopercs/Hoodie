@@ -452,7 +452,7 @@ export default function Header() {
         <div className="max-w-[1720px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-2 lg:gap-4 relative">
           {/* Logo */}
           <Link href="/" className="flex items-center shrink-0 pr-1">
-            <div className="relative w-44 sm:w-52 h-12">
+            <div className="relative w-36 sm:w-44 2xl:w-52 h-10 sm:h-12">
               <Image
                 src="/images/sgc-logo.svg"
                 alt="SGC Printing Solutions"
@@ -464,7 +464,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center space-x-1 2xl:space-x-3 shrink-0 h-full">
+          <nav className="hidden xl:flex items-center space-x-0.5 2xl:space-x-2.5 shrink-0 h-full">
             {navItemKeys.map((key) => {
               const menu = megaMenus[key];
               const isActive = activeMenuId === key;
@@ -479,7 +479,7 @@ export default function Header() {
                   <Link
                     href={routeHref}
                     onClick={() => setActiveMenuId(null)}
-                    className={`text-[9.5px] 2xl:text-[11.5px] font-extrabold tracking-wider uppercase whitespace-nowrap transition-colors relative py-8 px-0.5 2xl:px-1 flex items-center gap-0.5 ${
+                    className={`text-[9px] 2xl:text-[11.5px] font-extrabold tracking-wider uppercase whitespace-nowrap transition-colors relative py-8 px-1 2xl:px-1.5 flex items-center gap-0.5 ${
                       isActive ? 'text-black' : 'text-gray-900 hover:text-black'
                     }`}
                   >
@@ -490,7 +490,7 @@ export default function Header() {
                       }`}
                     />
                     {key === 'mailer-boxes' && (
-                      <span className="ml-0.5 text-[8px] 2xl:text-[8.5px] bg-[#0F172A] text-white font-extrabold px-1 py-0.5 rounded leading-none">
+                      <span className="hidden 2xl:inline ml-0.5 text-[8px] 2xl:text-[8.5px] bg-[#0F172A] text-white font-extrabold px-1 py-0.5 rounded leading-none">
                         POPULAR
                       </span>
                     )}
@@ -505,11 +505,11 @@ export default function Header() {
               );
             })}
 
-            {/* GET A QUOTE Link */}
-            <div className="h-full flex items-center">
+            {/* GET A QUOTE Link (Visible on 2xl+, on smaller screens START DESIGNING handles this) */}
+            <div className="h-full hidden 2xl:flex items-center">
               <Link
                 href="/quote"
-                className="text-[9.5px] 2xl:text-[11.5px] font-extrabold tracking-wider uppercase whitespace-nowrap text-[#0F172A] hover:text-black py-8 px-1 2xl:px-1.5 flex items-center gap-0.5 border-b-2 border-transparent hover:border-[#0F172A] transition-all"
+                className="text-[9px] 2xl:text-[11.5px] font-extrabold tracking-wider uppercase whitespace-nowrap text-[#0F172A] hover:text-black py-8 px-1 2xl:px-1.5 flex items-center gap-0.5 border-b-2 border-transparent hover:border-[#0F172A] transition-all"
               >
                 <span>GET A QUOTE</span>
               </Link>
@@ -519,7 +519,7 @@ export default function Header() {
             <div className="h-full flex items-center">
               <Link
                 href="/contact-us"
-                className="text-[9.5px] 2xl:text-[11.5px] font-extrabold tracking-wider uppercase whitespace-nowrap text-gray-900 hover:text-black py-8 px-1 2xl:px-1.5 flex items-center gap-0.5 border-b-2 border-transparent hover:border-[#0F172A] transition-all"
+                className="text-[9px] 2xl:text-[11.5px] font-extrabold tracking-wider uppercase whitespace-nowrap text-gray-900 hover:text-black py-8 px-1 2xl:px-1.5 flex items-center gap-0.5 border-b-2 border-transparent hover:border-[#0F172A] transition-all"
               >
                 <span>CONTACT US</span>
               </Link>
@@ -529,7 +529,7 @@ export default function Header() {
             <div className="h-full flex items-center">
               <Link
                 href="/blog"
-                className="text-[9.5px] 2xl:text-[11.5px] font-extrabold tracking-wider uppercase whitespace-nowrap text-gray-900 hover:text-black py-8 px-1 2xl:px-1.5 flex items-center gap-0.5 border-b-2 border-transparent hover:border-[#0F172A] transition-all"
+                className="text-[9px] 2xl:text-[11.5px] font-extrabold tracking-wider uppercase whitespace-nowrap text-gray-900 hover:text-black py-8 px-1 2xl:px-1.5 flex items-center gap-0.5 border-b-2 border-transparent hover:border-[#0F172A] transition-all"
               >
                 <span>BLOG</span>
               </Link>
@@ -537,11 +537,11 @@ export default function Header() {
           </nav>
 
           {/* Right Action Icons & START DESIGNING CTA */}
-          <div className="flex items-center space-x-1 sm:space-x-2 xl:space-x-2.5 shrink-0">
+          <div className="flex items-center space-x-1 sm:space-x-2 xl:space-x-2 shrink-0">
             {/* Header START DESIGNING CTA button */}
             <Link
               href="/products/custom-mailer-boxes"
-              className="inline-flex items-center gap-1.5 bg-[#0F172A] text-white text-[10px] 2xl:text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-2 rounded-full border border-[#0F172A] hover:bg-white hover:text-[#0F172A] transition-all duration-300 shadow-xs whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 bg-[#0F172A] text-white text-[9.5px] 2xl:text-[11px] font-extrabold uppercase tracking-wider px-2.5 2xl:px-3.5 py-1.5 2xl:py-2 rounded-full border border-[#0F172A] hover:bg-white hover:text-[#0F172A] transition-all duration-300 shadow-xs whitespace-nowrap"
             >
               <Sparkles className="w-3 h-3 shrink-0" />
               <span>START DESIGNING</span>
@@ -749,7 +749,18 @@ export default function Header() {
 
       {/* ================= MOBILE MEGA MENU ACCORDION DRAWER ================= */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-white pt-24 pb-12 px-6 overflow-y-auto xl:hidden animate-fadeIn">
+        <div className="fixed top-20 inset-x-0 bottom-0 z-40 bg-white pt-4 pb-16 px-6 overflow-y-auto xl:hidden animate-fadeIn shadow-2xl">
+          {/* Quick Action in Mobile Drawer */}
+          <div className="pb-4 mb-2 border-b border-gray-100 sm:hidden">
+            <Link
+              href="/products/custom-mailer-boxes"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full flex items-center justify-center gap-2 bg-[#0F172A] text-white text-xs font-black uppercase tracking-wider py-3 rounded-xl shadow-sm"
+            >
+              <Sparkles className="w-4 h-4 text-[#C59B27]" />
+              <span>START DESIGNING BOXES</span>
+            </Link>
+          </div>
           <div className="flex flex-col space-y-2">
             {navItemKeys.map((key) => {
               const menu = megaMenus[key];

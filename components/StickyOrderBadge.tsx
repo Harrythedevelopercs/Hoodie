@@ -10,7 +10,7 @@ export default function StickyOrderBadge() {
   return (
     <aside
       aria-label="Free Samples quick access"
-      className="fixed bottom-6 right-6 z-40"
+      className="hidden sm:block fixed bottom-6 right-6 z-30"
     >
       {expanded ? (
         <div className="bg-[#0F172A] text-white font-black p-5 rounded-2xl shadow-2xl border border-gray-700 flex flex-col gap-2.5 max-w-[280px] animate-fadeIn">

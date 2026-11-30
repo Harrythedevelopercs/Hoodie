@@ -227,7 +227,7 @@ export default function QuotePageView() {
                   <div className="divide-y divide-gray-100 border border-gray-200 rounded-2xl bg-white overflow-hidden shadow-xs">
                     {items.map((item) => (
                       <div key={item.id} className="p-4 sm:p-5 flex gap-4 items-start">
-                        <div className="relative w-20 h-20 bg-gray-50 rounded-xl p-2 border border-gray-200 shrink-0">
+                        <div className="relative w-20 h-20 bg-slate-100 rounded-xl p-2 border border-gray-200 shrink-0">
                           <Image
                             src={item.image}
                             alt={item.title}

@@ -125,7 +125,7 @@ export default function ProductDetailView({
           <div className="lg:col-span-6 flex flex-col">
             <div className="sticky top-28 space-y-6">
               {/* Main Image Container */}
-              <div className="relative aspect-square w-full bg-[#f8fafc] rounded-3xl border border-gray-200 overflow-hidden shadow-sm flex items-center justify-center p-8 group">
+              <div className="relative aspect-square w-full bg-slate-100 rounded-3xl border border-gray-200 overflow-hidden shadow-sm flex items-center justify-center p-8 group">
                 {product.badge && (
                   <span className="absolute top-5 left-5 z-10 text-[11px] font-black uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-[#0F172A] text-white shadow-sm">
                     {product.badge}
@@ -159,7 +159,7 @@ export default function ProductDetailView({
                     <button
                       key={idx}
                       onClick={() => setSelectedImage(img)}
-                      className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all shrink-0 bg-[#f8fafc] p-1.5 ${
+                      className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all shrink-0 bg-slate-100 p-1.5 ${
                         selectedImage === img
                           ? 'border-[#0F172A] ring-2 ring-gray-200'
                           : 'border-gray-200 hover:border-gray-400 opacity-80 hover:opacity-100'

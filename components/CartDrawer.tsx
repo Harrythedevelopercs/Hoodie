@@ -246,7 +246,7 @@ export default function CartDrawer() {
                   <div className="divide-y divide-gray-100 border border-gray-200 rounded-xl bg-white overflow-hidden">
                     {items.map((item) => (
                       <div key={item.id} className="p-3.5 flex gap-3.5 items-start">
-                        <div className="relative w-16 h-16 bg-gray-50 rounded-lg p-1.5 border border-gray-200 shrink-0">
+                        <div className="relative w-16 h-16 bg-slate-100 rounded-lg p-1.5 border border-gray-200 shrink-0">
                           <Image
                             src={item.image}
                             alt={item.title}
