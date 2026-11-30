@@ -90,8 +90,11 @@ let dbInstance: Database.Database | null = null;
 
 export function getDb(): Database.Database {
   if (!dbInstance) {
-    dbInstance = new Database(dbPath, { readonly: false });
-    dbInstance.pragma('journal_mode = WAL');
+    try {
+      dbInstance = new Database(dbPath, { readonly: true, fileMustExist: false });
+    } catch {
+      dbInstance = new Database(dbPath, { readonly: false });
+    }
   }
   return dbInstance;
 }
