@@ -508,10 +508,20 @@ export default function Header() {
             {/* GET A QUOTE Link */}
             <div className="h-full flex items-center">
               <Link
-                href="/#samples"
+                href="/quote"
                 className="text-[10px] 2xl:text-[12px] font-extrabold tracking-wider uppercase whitespace-nowrap text-[#0F172A] hover:text-black py-8 flex items-center gap-1 border-b-2 border-transparent hover:border-[#0F172A] transition-all"
               >
                 <span>GET A QUOTE</span>
+              </Link>
+            </div>
+
+            {/* CONTACT US Link */}
+            <div className="h-full flex items-center">
+              <Link
+                href="/contact-us"
+                className="text-[10px] 2xl:text-[12px] font-extrabold tracking-wider uppercase whitespace-nowrap text-gray-900 hover:text-black py-8 flex items-center gap-1 border-b-2 border-transparent hover:border-[#0F172A] transition-all"
+              >
+                <span>CONTACT US</span>
               </Link>
             </div>
           </nav>
@@ -781,15 +791,39 @@ export default function Header() {
               );
             })}
 
-            {/* GET A QUOTE Mobile Item */}
-            <div className="border-b border-gray-100 py-2">
+            {/* Quick Navigation Items */}
+            <div className="border-b border-gray-100 py-1 space-y-1">
               <Link
-                href="/#samples"
+                href="/quote"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-between text-base font-bold uppercase text-[#0F172A] py-2 text-left"
+                className="w-full flex items-center justify-between text-sm font-bold uppercase text-[#0F172A] py-2 text-left"
               >
                 <span>GET A QUOTE</span>
                 <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/contact-us"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full flex items-center justify-between text-sm font-bold uppercase text-gray-900 py-2 text-left"
+              >
+                <span>CONTACT US</span>
+                <ArrowRight className="w-4 h-4 text-gray-400" />
+              </Link>
+              <Link
+                href="/free-sample"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full flex items-center justify-between text-sm font-bold uppercase text-gray-900 py-2 text-left"
+              >
+                <span>SAMPLE KITS</span>
+                <ArrowRight className="w-4 h-4 text-gray-400" />
+              </Link>
+              <Link
+                href="/about"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full flex items-center justify-between text-sm font-bold uppercase text-gray-900 py-2 text-left"
+              >
+                <span>ABOUT SGC</span>
+                <ArrowRight className="w-4 h-4 text-gray-400" />
               </Link>
             </div>
 
