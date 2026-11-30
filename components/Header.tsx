@@ -524,6 +524,16 @@ export default function Header() {
                 <span>CONTACT US</span>
               </Link>
             </div>
+
+            {/* BLOG Link */}
+            <div className="h-full flex items-center">
+              <Link
+                href="/blog"
+                className="text-[10px] 2xl:text-[12px] font-extrabold tracking-wider uppercase whitespace-nowrap text-gray-900 hover:text-black py-8 flex items-center gap-1 border-b-2 border-transparent hover:border-[#0F172A] transition-all"
+              >
+                <span>BLOG</span>
+              </Link>
+            </div>
           </nav>
 
           {/* Right Action Icons & START DESIGNING CTA */}
@@ -807,6 +817,14 @@ export default function Header() {
                 className="w-full flex items-center justify-between text-sm font-bold uppercase text-gray-900 py-2 text-left"
               >
                 <span>CONTACT US</span>
+                <ArrowRight className="w-4 h-4 text-gray-400" />
+              </Link>
+              <Link
+                href="/blog"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full flex items-center justify-between text-sm font-bold uppercase text-gray-900 py-2 text-left"
+              >
+                <span>BLOG & GUIDES</span>
                 <ArrowRight className="w-4 h-4 text-gray-400" />
               </Link>
               <Link

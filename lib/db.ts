@@ -84,6 +84,24 @@ export interface Review {
   is_verified: number;
 }
 
+export interface Post {
+  id: number;
+  slug: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  category: string;
+  author: string;
+  author_role: string;
+  author_avatar: string;
+  cover_image: string;
+  read_time: string;
+  published_at: string;
+  is_featured: number;
+  tags_json: string | null;
+  created_at: string;
+}
+
 const dbPath = path.join(process.cwd(), 'data/products.db');
 
 let dbInstance: Database.Database | null = null;
@@ -272,4 +290,46 @@ export function searchProducts(query: string): Product[] {
     WHERE title LIKE ? OR subtitle LIKE ? OR description LIKE ? OR category_name LIKE ?
     ORDER BY is_best_seller DESC, id ASC
   `).all(searchPattern, searchPattern, searchPattern, searchPattern) as Product[];
+}
+
+export function getAllPosts(options?: { category?: string; limit?: number }): Post[] {
+  const db = getDb();
+  let query = 'SELECT * FROM posts';
+  const params: (string | number)[] = [];
+
+  if (options?.category && options.category !== 'All') {
+    query += ' WHERE category = ?';
+    params.push(options.category);
+  }
+
+  query += ' ORDER BY is_featured DESC, id DESC';
+
+  if (options?.limit) {
+    query += ' LIMIT ?';
+    params.push(options.limit);
+  }
+
+  return db.prepare(query).all(...params) as Post[];
+}
+
+export function getPostBySlug(slug: string): Post | undefined {
+  const db = getDb();
+  return db.prepare('SELECT * FROM posts WHERE slug = ?').get(slug) as Post | undefined;
+}
+
+export function getRelatedPosts(category: string, currentSlug: string, limit: number = 3): Post[] {
+  const db = getDb();
+  const sameCategory = db.prepare('SELECT * FROM posts WHERE category = ? AND slug != ? LIMIT ?').all(category, currentSlug, limit) as Post[];
+  if (sameCategory.length >= limit) {
+    return sameCategory;
+  }
+  const remaining = limit - sameCategory.length;
+  const excludeIds = sameCategory.map((p) => p.id).join(',') || '0';
+  const others = db.prepare(`SELECT * FROM posts WHERE slug != ? AND id NOT IN (${excludeIds}) ORDER BY id DESC LIMIT ?`).all(currentSlug, remaining) as Post[];
+  return [...sameCategory, ...others];
+}
+
+export function getFeaturedPost(): Post | undefined {
+  const db = getDb();
+  return db.prepare('SELECT * FROM posts WHERE is_featured = 1 ORDER BY id DESC LIMIT 1').get() as Post | undefined;
 }

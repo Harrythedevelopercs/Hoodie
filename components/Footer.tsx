@@ -84,6 +84,7 @@ export default function Footer() {
               Resources & Help
             </h4>
             <ul className="space-y-2 text-xs font-medium text-gray-400">
+              <li><Link href="/blog" className="hover:text-white transition-colors">Packaging Blog & Insights</Link></li>
               <li><Link href="/artwork-guidelines" className="hover:text-white transition-colors">Artwork & Pre-Press Guide</Link></li>
               <li><Link href="/dieline-request" className="hover:text-white transition-colors">Download Dieline Templates</Link></li>
               <li><Link href="/faq" className="hover:text-white transition-colors">FAQ & Help Center</Link></li>
