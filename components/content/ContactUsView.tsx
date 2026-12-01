@@ -5,7 +5,6 @@ import Link from 'next/link';
 import {
   Phone,
   Mail,
-  MapPin,
   Clock,
   Send,
   CheckCircle2,
@@ -126,17 +125,6 @@ export default function ContactUsView() {
                     support@sgcprintingsolutions.com
                   </a>
                   <div className="text-[11px] text-gray-500 mt-0.5">Average response time under 2 business hours</div>
-                </div>
-              </div>
-
-              <div className="bg-[#f8fafc] p-5 rounded-2xl border border-gray-200 flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-[#0F172A] shrink-0 shadow-xs">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-gray-400 uppercase tracking-wider">Headquarters & Production</div>
-                  <div className="text-sm font-bold text-black mt-0.5">SGC Printing Solutions</div>
-                  <div className="text-[11px] text-gray-500">2445 Truxtun Rd, Suite 105, San Diego, CA 92106</div>
                 </div>
               </div>
             </div>

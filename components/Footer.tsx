@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -39,10 +39,6 @@ export default function Footer() {
                 <Mail className="w-4 h-4 text-gray-400" />
                 <span>support@sgcprintingsolutions.com</span>
               </a>
-              <div className="flex items-center gap-2.5 text-gray-400">
-                <MapPin className="w-4 h-4 text-gray-400" />
-                <span>San Francisco, California, USA</span>
-              </div>
             </div>
           </div>
 
